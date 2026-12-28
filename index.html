@@ -5,7 +5,7 @@
 (async()=>{const m=document.getElementById('m');
 try{const s=location.hash.slice(1);if(!/^[\w-]{22}$/.test(s)){m.textContent="Ce lien est incomplet. Utilisez le lien entier reçu dans le message.";return}
 const k=Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0));
-const r=await fetch('page.bin');if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());
+const r=await fetch('page.bin',{cache:'no-cache'});if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());
 const key=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']);
 const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12));
 const h=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
